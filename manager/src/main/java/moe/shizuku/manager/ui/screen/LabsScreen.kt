@@ -1059,7 +1059,7 @@ fun LabsScreen(
                 focusedBorderColor = OmniTokens.brandPrimary(),
                 unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
             ),
-            placeholder = { Text("Search tools, features, or actions...") },
+            placeholder = { Text(stringResource(R.string.labs_search_hint)) },
             leadingIcon = {
                 Icon(
                     Icons.Outlined.Search,

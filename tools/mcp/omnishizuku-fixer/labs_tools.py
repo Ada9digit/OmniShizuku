@@ -12,6 +12,13 @@ from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
 VALID_CATEGORIES = ("APP_MANAGEMENT", "SYSTEM_CONTROLS", "UTILITIES", "COMPANION_APPS")
+# FeatureRegistry and the Labs screen use different category enums.
+LABS_CATEGORY_BY_FEATURE = {
+    "APP_MANAGEMENT": "APP_MANAGEMENT",
+    "SYSTEM_CONTROLS": "DEVICE_POWER",
+    "UTILITIES": "DEVELOPER_DIAGNOSTICS",
+    "COMPANION_APPS": "PLUGINS_EXTENSIONS",
+}
 DETAIL_NAME_RE = re.compile(r"^[A-Z][A-Z0-9_]{2,40}$")
 ICON_NAME_RE = re.compile(r"^[A-Z][A-Za-z0-9]{1,40}$")
 PLUGIN_ID_RE = re.compile(r"^[a-z][a-z0-9._-]{1,63}$")
@@ -447,8 +454,8 @@ def tool_scaffold_lab(repo_root: Path, args: dict) -> dict:
     # 3. LabsScreen.kt
     labs_anchor_head = (
         '            LabEntry(\n'
-        '                "Wallpaper Labs", Icons.Outlined.Science, Detail.WALLPAPER_LABS,\n'
-        '                LabCategory.SYSTEM_CONTROLS, "wallpaper labs experiments palette parallax blur live video api"\n'
+        '                R.string.lab_more_apps, Icons.Outlined.ShoppingBag, Detail.MORE_APPS,\n'
+        '                LabCategory.PLUGINS_EXTENSIONS, "more applications discover shizuku store repository"\n'
         '            ),'
     )
     labs_anchor = f"{labs_anchor_head}\n        )"
@@ -457,7 +464,7 @@ def tool_scaffold_lab(repo_root: Path, args: dict) -> dict:
     labs_entry = (
         f"            LabEntry(\n"
         f"                R.string.lab_{snake}, Icons.Outlined.{icon}, Detail.{detail_name},\n"
-        f'                LabCategory.{category}, "{_kotlin_string(keywords)}"\n'
+        f'                LabCategory.{LABS_CATEGORY_BY_FEATURE[category]}, "{_kotlin_string(keywords)}"\n'
         f"            ),"
     )
     new_labs_txt = labs_txt.replace(
